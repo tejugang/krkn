@@ -1,0 +1,23 @@
+name: Copy labeled issues to central Discussion
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.issue.number || github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  copy-issue:
+    uses: krkn-chaos/actions/.github/workflows/issue-to-discussion.yml@main
+    permissions:
+      contents: read
+      issues: write
+    secrets:
+      ISSUE_PR_CLASSIC: ${{ secrets.ISSUE_PR_CLASSIC }}
